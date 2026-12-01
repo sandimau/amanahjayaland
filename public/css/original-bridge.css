@@ -1,5 +1,9 @@
 /* Integration-only states; the original design tokens and layout remain intact. */
 .ajl-project, .gl-tile { visibility: hidden; }
+/* Complete the last row of the six-photo, three-column gallery mosaic. */
+@media (min-width: 1025px) {
+    #galeri .gl-tile:nth-child(6) { grid-column: span 2; }
+}
 .ajl-data-status {
     color: #c9d4e3;
     font: 400 16px/1.7 Ubuntu, "Segoe UI", sans-serif;
