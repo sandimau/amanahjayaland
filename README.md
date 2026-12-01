@@ -32,6 +32,12 @@ Di admin buka **Konten Website** (`/admin/konten`), pilih salah satu dari enam h
 
 Jika editor gambar tidak berfungsi, pastikan `php artisan storage:link` sudah dijalankan. Pengunjung mengambil perubahan dari `GET /api/site-content?page=home|services|about|contact|gallery|project` dan `GET /api/site-settings` dengan `Cache-Control: no-store` sehingga penyimpanan perubahan tidak memerlukan regenerasi desain.
 
+### Impor portofolio dari HTML
+
+Jalankan `php artisan portfolio:import` untuk memasukkan delapan proyek Amanah Residence dari `public/original-design/project-standalone.html` ke database aktif. Nama, lokasi, ringkasan, serta deskripsi mengikuti HTML; enam spesifikasi disimpan di kolom deskripsi agar dapat diedit melalui admin. Proyek hasil impor langsung dipublikasikan dan tampil melalui API, beranda, serta portofolio galeri. Slug yang sudah ada dilewati sehingga menjalankan ulang perintah tidak menggandakan data atau menimpa perubahan admin. Sumber alternatif dapat dipilih dengan `--source="path/ke/project-standalone.html"` dengan format daftar `var PROJECTS` yang sama.
+
+Gambar proyek pada HTML sumber hanya berupa placeholder, sehingga `cover_image` dibiarkan kosong; unggah foto asli melalui admin. Entri 5–8 serta spesifikasi di HTML ditandai sebagai data contoh oleh pembuat desain dan diimpor sesuai sumbernya.
+
 ## Endpoint
 
 - `GET /api/projects` — proyek yang sudah terbit (pagination).
