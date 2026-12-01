@@ -202,7 +202,7 @@
 
     if (location.pathname === '/galeri') {
         let updateControls;
-        const load = (page) => fetch('/api/gallery?per_page=13&page=' + page, {headers: {'Accept': 'application/json'}})
+        const load = (page) => fetch('/api/gallery?per_page=6&page=' + page, {headers: {'Accept': 'application/json'}})
             .then((response) => { if (!response.ok) throw new Error('Gagal memuat galeri.'); return response.json(); })
             .then((result) => whenRendered('.gl-tile', (tiles) => {
                 const section = document.querySelector('#galeri');
